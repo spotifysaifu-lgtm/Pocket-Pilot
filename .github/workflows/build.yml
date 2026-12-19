@@ -16,10 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unzip project if uploaded as a zip
+        run: |
+          if [ -f pocket-pilot.zip ]; then unzip -q -o pocket-pilot.zip; fi
+
       - name: Locate Gradle project
         id: loc
         run: |
-          f=$(find . -name settings.gradle.kts | head -1)
+          f=$(find . -name settings.gradle.kts -not -path './.git/*' | head -1)
           if [ -z "$f" ]; then
             echo "settings.gradle.kts not found. Files in repo:"
             find . -maxdepth 3 -not -path './.git/*'
